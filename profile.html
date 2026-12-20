@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>My Profile | LifeDrop</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #faf7f8;
+            color: #241b27
+        }
+
+        .top {
+            height: 78px;
+            background: #fff;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6%
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 800;
+            text-decoration: none;
+            color: #241b27
+        }
+
+        .logo span {
+            color: #d7193f
+        }
+
+        .logout {
+            border: 1px solid #d7193f;
+            background: #fff;
+            color: #d7193f;
+            padding: 11px 18px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+        .wrap {
+            width: min(1180px, 92%);
+            margin: 35px auto
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #d7193f, #a8082d);
+            color: #fff;
+            border-radius: 25px;
+            padding: 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px
+        }
+
+        .hero h1 {
+            margin: 0 0 8px;
+            font-size: 34px
+        }
+
+        .avatar {
+            width: 86px;
+            height: 86px;
+            border-radius: 50%;
+            background: #fff;
+            color: #d7193f;
+            display: grid;
+            place-items: center;
+            font-size: 36px;
+            font-weight: 800
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 230px 1fr;
+            gap: 22px;
+            margin-top: 22px
+        }
+
+        .nav {
+            background: #fff;
+            border-radius: 18px;
+            padding: 12px;
+            height: max-content
+        }
+
+        .nav button {
+            width: 100%;
+            padding: 14px;
+            text-align: left;
+            border: 0;
+            background: #fff;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            color: #555;
+            margin-bottom: 4px
+        }
+
+        .nav button.active,
+        .nav button:hover {
+            background: #fff0f3;
+            color: #d7193f
+        }
+
+        .panel {
+            background: #fff;
+            border-radius: 18px;
+            padding: 26px;
+            min-height: 420px
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px
+        }
+
+        .stat {
+            padding: 20px;
+            border: 1px solid #f0dce2;
+            border-radius: 15px
+        }
+
+        .stat b {
+            display: block;
+            font-size: 28px;
+            color: #d7193f;
+            margin-bottom: 5px
+        }
+
+        .info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px
+        }
+
+        .info div {
+            padding: 15px;
+            background: #faf7f8;
+            border-radius: 12px
+        }
+
+        .history {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px
+        }
+
+        .history th,
+        .history td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            text-align: left
+        }
+
+        .form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px
+        }
+
+        .form input,
+        .form select {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 9px
+        }
+
+        .form .full {
+            grid-column: 1/-1
+        }
+
+        .primary {
+            background: #d7193f;
+            color: #fff;
+            border: 0;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+        .muted {
+            color: #777
+        }
+
+        .hidden {
+            display: none
+        }
+
+        .notice {
+            padding: 12px;
+            border-radius: 10px;
+            background: #fff0f3;
+            color: #9d0929;
+            margin-bottom: 15px
+        }
+
+        @media(max-width:800px) {
+            .layout {
+                grid-template-columns: 1fr
+            }
+
+            .stats {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .info,
+            .form {
+                grid-template-columns: 1fr
+            }
+
+            .hero {
+                align-items: flex-start
+            }
+
+            .avatar {
+                width: 65px;
+                height: 65px;
+                font-size: 25px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="top"><a class="logo" href="index.html"><span>♥</span> LifeDrop</a><button class="logout"
+            id="logout">Logout</button></header>
+    <main class="wrap">
+        <section class="hero">
+            <div>
+                <p style="letter-spacing:2px;margin:0 0 8px">MY LIFEDROP PROFILE</p>
+                <h1 id="welcome">Welcome</h1>
+                <p id="email" style="margin:0;opacity:.9"></p>
+            </div>
+            <div class="avatar" id="avatar">♥</div>
+        </section>
+        <div class="layout">
+            <nav class="nav"><button class="active" data-tab="overview">Overview</button><button
+                    data-tab="history">Donation History</button><button data-tab="received">Blood
+                    Received</button><button data-tab="profile">My Information</button><button data-tab="record">Record
+                    Activity</button></nav>
+            <section class="panel">
+                <div id="overview" class="tab">
+                    <h2>Account Overview</h2>
+                    <div class="stats">
+                        <div class="stat"><b id="dc">0</b>Donations</div>
+                        <div class="stat"><b id="du">0</b>Units Donated</div>
+                        <div class="stat"><b id="rc">0</b>Times Received</div>
+                        <div class="stat"><b id="ru">0</b>Units Received</div>
+                    </div>
+                    <h3>Quick actions</h3>
+                    <p class="muted">Use the menu to view your donation history, received-blood history, personal
+                        information, or record a new activity.</p>
+                </div>
+                <div id="history" class="tab hidden">
+                    <h2>Donation History</h2>
+                    <div id="donations"></div>
+                </div>
+                <div id="received" class="tab hidden">
+                    <h2>Blood Received History</h2>
+                    <div id="receives"></div>
+                </div>
+                <div id="profile" class="tab hidden">
+                    <h2>My Information</h2>
+                    <div class="info" id="info"></div>
+                    <button class="primary" id="edit-profile" type="button">Edit Profile</button>
+                    <div id="profile-editor" class="form hidden" style="margin-top:18px">
+                        <input id="edit-name" maxlength="100" placeholder="Full name">
+                        <input id="edit-phone" maxlength="20" placeholder="Phone number">
+                        <select id="edit-group"><option value="">Blood Group</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select>
+                        <input id="edit-city" maxlength="100" placeholder="City">
+                        <button class="primary full" id="save-profile" type="button">Save Changes</button>
+                    </div>
+                    <p id="profile-status" aria-live="polite"></p>
+                </div>
+                <div id="record" class="tab hidden">
+                    <h2>Record Activity</h2>
+                    <p class="notice">Use this only for your own project records. It does not verify a medical donation
+                        or transfusion.</p>
+                    <div class="form"><input id="date" type="date"><select id="activity">
+                            <option value="donate">Blood Donation</option>
+                            <option value="receive">Blood Received</option>
+                        </select><select id="group">
+                            <option value="">Blood Group</option>
+                            <option>A+</option>
+                            <option>A-</option>
+                            <option>B+</option>
+                            <option>B-</option>
+                            <option>AB+</option>
+                            <option>AB-</option>
+                            <option>O+</option>
+                            <option>O-</option>
+                        </select><input id="units" type="number" min="1" max="10" value="1"><input id="place"
+                            class="full" placeholder="Hospital / Donation center"><input id="notes" class="full"
+                            placeholder="Notes (optional)"><button class="primary full" id="save">Save Activity</button>
+                    </div>
+                    <p id="record-status"></p>
+                </div>
+            </section>
+        </div>
+    </main>
+    <script>
+        const $ = id => document.getElementById(id);
+        function esc(v) { return String(v ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+        function table(rows, type) {
+            if (!rows.length) return '<p class="muted">No history recorded yet.</p>';
+            return '<table class="history"><thead><tr><th>Date</th><th>Blood Group</th><th>Units</th><th>Place</th><th>Notes</th></tr></thead><tbody>' + rows.map(x => `<tr><td>${esc(type === 'donate' ? x.donation_date : x.received_date)}</td><td>${esc(x.blood_group)}</td><td>${esc(x.units)}</td><td>${esc(type === 'donate' ? x.location : x.hospital)}</td><td>${esc(x.notes)}</td></tr>`).join('') + '</tbody></table>';
+        }
+        let currentUser = null;
+        async function api(url, options={}) {
+            const response = await fetch(url, {credentials:'same-origin', ...options});
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) throw new Error(data.error || 'Request failed.');
+            return data;
+        }
+        async function load() {
+            try {
+                const d = await api('/api/me'); currentUser = d.user;
+                $('welcome').textContent = 'Welcome, ' + d.user.name;
+                $('email').textContent = d.user.email;
+                $('avatar').textContent = d.user.name.trim().charAt(0).toUpperCase();
+                $('dc').textContent = d.stats.donation_count || 0;
+                $('du').textContent = d.stats.donated_units || 0;
+                $('rc').textContent = d.stats.received_count || 0;
+                $('ru').textContent = d.stats.received_units || 0;
+                $('donations').innerHTML = table(d.donations || [], 'donate');
+                $('receives').innerHTML = table(d.received || [], 'receive');
+                $('info').innerHTML = `<div><b>Full Name</b><br>${esc(d.user.name)}</div><div><b>Email</b><br>${esc(d.user.email)}</div><div><b>Phone</b><br>${esc(d.user.phone || 'Not added')}</div><div><b>City</b><br>${esc(d.user.city || 'Not added')}</div><div><b>Blood Group</b><br>${esc(d.user.blood_group || 'Not added')}</div><div><b>Member Since</b><br>${esc(String(d.user.created_at).slice(0,10))}</div>`;
+                $('edit-name').value=d.user.name||''; $('edit-phone').value=d.user.phone||''; $('edit-group').value=d.user.blood_group||''; $('edit-city').value=d.user.city||'';
+            } catch (e) { if (e.message.toLowerCase().includes('login')) location.href='login.html'; else alert(e.message); }
+        }
+        document.querySelectorAll('.nav button').forEach(b => b.onclick = () => {
+            document.querySelectorAll('.nav button').forEach(x => x.classList.remove('active')); b.classList.add('active');
+            document.querySelectorAll('.tab').forEach(x => x.classList.add('hidden')); $(b.dataset.tab).classList.remove('hidden');
+        });
+        $('logout').onclick = async () => { try { await api('/api/logout',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}); } finally { location.href='login.html'; } };
+        $('edit-profile').onclick = () => $('profile-editor').classList.toggle('hidden');
+        $('save-profile').onclick = async () => {
+            const status=$('profile-status'); status.textContent='Saving...';
+            try { await api('/api/profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:$('edit-name').value.trim(),phone:$('edit-phone').value.trim(),blood_group:$('edit-group').value,city:$('edit-city').value.trim()})});
+                status.textContent='Profile updated successfully.'; status.style.color='#14804a'; await load(); $('profile-editor').classList.add('hidden');
+            } catch(e) { status.textContent=e.message; status.style.color='#c20f36'; }
+        };
+        $('save').onclick = async () => {
+            const donate=$('activity').value==='donate';
+            const payload=donate?{donation_date:$('date').value,blood_group:$('group').value,units:Number($('units').value),location:$('place').value,notes:$('notes').value}:{received_date:$('date').value,blood_group:$('group').value,units:Number($('units').value),hospital:$('place').value,notes:$('notes').value};
+            const status=$('record-status'); status.textContent='Saving...';
+            try { const d=await api('/api/history/'+(donate?'donate':'receive'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}); status.textContent=d.message; status.style.color='#14804a'; await load(); }
+            catch(e){status.textContent=e.message;status.style.color='#c20f36';}
+        };
+        load();
+    </script>
+</body>
+
+</html>

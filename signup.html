@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Create Account | LifeDrop</title>
+
+  <link rel="stylesheet" href="style1.css">
+
+  <style>
+    .signup-page {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #fff5f7, #ffffff, #ffe7ed);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .signup-container {
+      width: min(1100px, 92%);
+      min-height: calc(100vh - 82px);
+      margin: auto;
+      padding: 50px 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .signup-card {
+      background: #ffffff;
+      padding: 40px;
+      border-radius: 25px;
+      border: 1px solid #f0dce2;
+      box-shadow: 0 25px 70px rgba(150, 14, 50, 0.12);
+    }
+
+    .signup-symbol {
+      width: 60px;
+      height: 60px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: #fff0f3;
+      color: #d7193f;
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    .signup-card .eyebrow {
+      color: #d7193f;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 3px;
+    }
+
+    .signup-card h1 {
+      margin: 10px 0;
+      font-size: 38px;
+      color: #241b27;
+    }
+
+    .signup-card h1 span {
+      color: #d7193f;
+    }
+
+    .signup-subtitle {
+      color: #77717c;
+      margin-bottom: 25px;
+      line-height: 1.6;
+    }
+
+    .signup-form {
+      display: grid;
+      gap: 10px;
+    }
+
+    .signup-form label {
+      margin-top: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      color: #302735;
+    }
+
+    .signup-form input {
+      width: 100%;
+      min-height: 50px;
+      padding: 14px;
+      border: 1px solid #e4d8dd;
+      border-radius: 11px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .signup-form input:focus {
+      border-color: #d7193f;
+      box-shadow: 0 0 0 3px rgba(215, 25, 63, 0.10);
+    }
+
+    .password-box {
+      position: relative;
+    }
+
+    .password-box input {
+      padding-right: 55px;
+    }
+
+    .show-password {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      font-size: 20px;
+    }
+
+    .signup-btn {
+      width: 100%;
+      min-height: 52px;
+      margin-top: 18px;
+      border: 0;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #ed3155, #bd1037);
+      color: white;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .signup-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(189, 16, 55, 0.25);
+    }
+
+    .signup-status {
+      margin-top: 15px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .signup-status.error {
+      color: #c20f36;
+    }
+
+    .signup-status.success {
+      color: #14804a;
+    }
+
+    .login-link {
+      margin-top: 22px;
+      text-align: center;
+      color: #77717c;
+    }
+
+    .login-link a {
+      color: #d7193f;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .signup-visual {
+      text-align: center;
+    }
+
+    .big-heart {
+      font-size: 120px;
+      color: #d7193f;
+      filter: drop-shadow(0 20px 30px rgba(215, 25, 63, 0.25));
+      animation: heartbeat 2s infinite;
+    }
+
+    .signup-visual h2 {
+      font-size: 32px;
+      margin: 20px 0 10px;
+    }
+
+    .signup-visual p {
+      color: #77717c;
+      font-size: 16px;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.12);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .signup-container {
+        grid-template-columns: 1fr;
+        padding: 30px 0;
+      }
+
+      .signup-card {
+        padding: 28px;
+      }
+
+      .signup-visual {
+        display: none;
+      }
+
+      .signup-card h1 {
+        font-size: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body class="signup-page">
+
+<header class="navbar">
+
+  <a class="logo" href="index.html">
+    <span>♥</span> LifeDrop
+  </a>
+
+  <a href="login.html" class="login-btn">
+    ← Back to Login
+  </a>
+
+</header>
+
+<main class="signup-container">
+
+  <section class="signup-card">
+
+    <div class="signup-symbol">♥</div>
+
+    <p class="eyebrow">JOIN LIFEDROP</p>
+
+    <h1>
+      Create <span>Account</span>
+    </h1>
+
+    <p class="signup-subtitle">
+      Create your LifeDrop account and become part of our life-saving community.
+    </p>
+
+    <form id="signup-form" class="signup-form">
+
+      <label for="name">
+        Full Name
+      </label>
+
+      <input
+        id="name"
+        name="name"
+        type="text"
+        placeholder="Enter your full name"
+        maxlength="100"
+        required
+      >
+
+      <label for="email">
+        Email Address
+      </label>
+
+      <input
+        id="email"
+        name="email"
+        type="email"
+        placeholder="Enter your email"
+        maxlength="150"
+        required
+      >
+
+      <label for="password">
+        Password
+      </label>
+
+      <div class="password-box">
+
+        <input
+          id="password"
+          name="password"
+          type="password"
+          placeholder="Create a password"
+          minlength="8"
+          required
+        >
+
+        <button
+          type="button"
+          class="show-password"
+          id="show-password"
+          aria-label="Show password"
+        >
+          👁
+        </button>
+
+      </div>
+
+      <label for="confirm-password">
+        Confirm Password
+      </label>
+
+      <div class="password-box">
+
+        <input
+          id="confirm-password"
+          type="password"
+          placeholder="Confirm your password"
+          minlength="8"
+          required
+        >
+
+        <button
+          type="button"
+          class="show-password"
+          id="show-confirm-password"
+          aria-label="Show password"
+        >
+          👁
+        </button>
+
+      </div>
+
+      <button
+        type="submit"
+        class="signup-btn"
+      >
+       Create Account →
+      </button>
+
+      <p
+        id="signup-status"
+        class="signup-status"
+        aria-live="polite"
+      ></p>
+
+    </form>
+
+    <p class="login-link">
+      Already have an account?
+      <a href="login.html">Login here</a>
+    </p>
+
+
+
+  </section>
+
+  <section class="signup-visual">
+
+    <div class="big-heart">♥</div>
+
+    <h2>Every drop counts.</h2>
+
+    <p>
+      One account can help save lives.
+    </p>
+
+  </section>
+
+</main>
+
+
+<script>
+
+const form = document.getElementById("signup-form");
+
+const status = document.getElementById("signup-status");
+
+
+// Show / hide password
+document.getElementById("show-password").addEventListener("click", function () {
+
+  const input = document.getElementById("password");
+
+  if (input.type === "password") {
+    input.type = "text";
+    this.textContent = "🙈";
+  } else {
+    input.type = "password";
+    this.textContent = "👁";
+  }
+
+});
+
+
+// Show / hide confirm password
+document.getElementById("show-confirm-password").addEventListener("click", function () {
+
+  const input = document.getElementById("confirm-password");
+
+  if (input.type === "password") {
+    input.type = "text";
+    this.textContent = "🙈";
+  } else {
+    input.type = "password";
+    this.textContent = "👁";
+  }
+
+});
+
+
+// Create account
+form.addEventListener("submit", async function (event) {
+
+  event.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const confirmPassword =
+    document.getElementById("confirm-password").value;
+
+  status.textContent = "";
+  status.className = "signup-status";
+
+
+  if (name.length < 2) {
+
+    status.textContent = "Please enter your full name.";
+    status.classList.add("error");
+    return;
+
+  }
+
+
+  if (password.length < 8) {
+
+    status.textContent =
+      "Password must contain at least 8 characters.";
+
+    status.classList.add("error");
+    return;
+
+  }
+
+
+  if (password !== confirmPassword) {
+
+    status.textContent =
+      "Passwords do not match.";
+
+    status.classList.add("error");
+    return;
+
+  }
+
+
+  const button = form.querySelector("button[type='submit']");
+
+  button.disabled = true;
+  button.textContent = "Creating Account...";
+
+
+  try {
+
+    const response = await fetch("/api/signup", {
+
+      method: "POST",
+
+      headers: {
+        "Content-Type": "application/json"
+      },
+
+      body: JSON.stringify({
+        name: name,
+        email: email,
+        password: password
+      })
+
+    });
+
+
+    const data = await response.json();
+
+
+    if (!response.ok) {
+
+      status.textContent =
+        data.error || "Unable to create account.";
+
+      status.classList.add("error");
+      button.disabled = false;
+      button.textContent = "Create Account →";
+      return;
+
+    }
+
+
+    status.textContent =
+      "Account created successfully! Opening your profile...";
+
+    status.classList.add("success");
+
+
+    setTimeout(function () {
+
+      window.location.href = "profile.html";
+
+    }, 1000);
+
+
+  } catch (error) {
+
+    console.error(error);
+
+    status.textContent =
+      "Unable to connect to LifeDrop server.";
+
+    status.classList.add("error");
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "Create Account →";
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,20 @@
+LIFEDROP LOCAL STATIC TEST REPORT
+=================================
+
+PASS
+- server.py compiled with python -m py_compile.
+- Inline JavaScript in all 7 HTML files passed Node.js syntax checks.
+- Backend helper tests passed for new PBKDF2 hashes and legacy PBKDF2 hashes.
+- Email normalization and blood-group validation helper tests passed.
+- New password minimum (8 characters) and legacy login compatibility (6 characters) helper tests passed.
+- Existing homepage index.html, script.js, style.css and style1.css are byte-identical to the uploaded originals.
+- ZIP archive contents were checked after packaging.
+
+NOT RUN / REQUIRES YOUR COMPUTER
+- MySQL schema migration against your existing blood_bank database.
+- Real signup/login/logout and cookie behavior against your local MySQL service.
+- CRUD and admin permission integration tests against real database records.
+- Browser visual regression testing.
+
+REASON
+This environment does not have access to your local MySQL service or database, and mysql-connector-python is not installed in the build environment. Install requirements.txt and run the included backup/startup steps on your Windows PC before using the updated application.

@@ -1,0 +1,70 @@
+LIFEDROP FIX RELEASE - CHANGE LOG
+=================================
+
+DESIGN PRESERVATION
+-------------------
+- Existing index.html, style.css, style1.css and script.js were retained without redesigning the homepage.
+- Existing login/signup visual styling was retained; only broken links, submit behavior and API handling were corrected.
+- Existing profile dashboard layout and CSS were retained. The profile page now uses its existing tabs/cards to show real data and includes an edit form inside My Information.
+- New admin pages use a separate matching red/white LifeDrop visual style; they do not replace or restyle the public site.
+
+BUG FIXES
+---------
+1. Login no longer checks a nonexistent response.ok field inside the JSON body. It checks the HTTP response and redirects to profile.html (not missing dashboard.html).
+2. Signup now accepts the backend's successful response, starts the user session, and redirects directly to profile.html.
+3. Removed signup page links that incorrectly sent users to profile.html without creating an account.
+4. Signup button is re-enabled after a failed request.
+5. Profile page now receives the exact fields it expects: user, stats, donations and received history.
+6. Profile logout now uses POST, matching the backend route.
+7. Added working profile editing through POST /api/profile.
+8. Added donation and received-blood record creation, validation and per-user history.
+9. Existing 6-7 character passwords remain login-compatible; new passwords require at least 8 characters.
+10. New password hashes use 310,000 PBKDF2-SHA256 rounds; existing 100,000-round hashes remain verifiable.
+11. Replaced in-memory sessions with hashed session tokens stored in MySQL, with a seven-day expiry.
+12. Donor registrations and blood requests now record the logged-in user ID when the visitor is logged in; anonymous public forms remain supported.
+13. Batch startup now uses its own folder instead of a fixed D: drive path and prompts for the MySQL password instead of hardcoding one.
+
+NEW ADMIN FEATURES
+------------------
+- First-admin one-time setup page: admin_setup.html.
+- Separate admin login: admin_login.html.
+- Admin dashboard: admin.html.
+- Admin overview statistics.
+- User list, role management, account activation/deactivation and deletion (self-delete/self-demotion is blocked).
+- Donor list, edit and delete; public phone visibility can be changed.
+- Blood request list, status changes (Pending/Contacted/Fulfilled) and deletion.
+- Donation and received-blood record lists, edit and delete.
+- All admin API routes verify the authenticated account has the admin role.
+
+DATABASE CHANGES
+----------------
+- Additive migration adds users.role and users.is_active.
+- Adds donors.user_id and blood_requests.user_id.
+- Adds sessions, donations and received_blood tables if absent.
+- Existing users, donors and blood_requests rows are not dropped or rewritten.
+- The updated database.sql describes the complete schema for a fresh install. For an existing database, start server.py and let ensure_schema() apply additive changes; do not drop/recreate the database.
+
+FILES ADDED
+-----------
+- frontend/admin.css
+- frontend/admin_login.html
+- frontend/admin_setup.html
+- frontend/admin.html
+- requirements.txt
+- README_SETUP.txt
+- CHANGELOG.txt
+
+FILES MODIFIED
+--------------
+- server.py
+- database.sql
+- start_lifedrop.bat
+- frontend/login.html
+- frontend/signup.html
+- frontend/profile.html
+
+TEST LIMITATIONS
+----------------
+- Python syntax compilation and inline JavaScript syntax checks were run locally.
+- The actual MySQL migration, account flows, and CRUD operations could not be integration-tested because no connection to the user's local MySQL service/database is available in this environment.
+- Back up blood_bank before first startup. See README_SETUP.txt.
